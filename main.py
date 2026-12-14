@@ -27,13 +27,15 @@ import os
 
 LINE = (
     "Honestly, I spent the week making it look 90% done in every update, "
-    "planned to do the real last 10% in a heroic all-nighter, then fell "
-    "asleep at nine like a man with a clear conscience — you'll have it "
-    "by lunch."
+    "saved the real last 10% for a heroic all-nighter, then fell asleep "
+    "at nine like a man with a clear conscience — you'll have it by lunch."
 )
 
 
 def main() -> None:
+    # Gate: one line, 1-280 characters. Fail loudly rather than ship
+    # an invalid entry if the line is ever edited past the limit.
+    assert "\n" not in LINE and 1 <= len(LINE) <= 280, len(LINE)
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
